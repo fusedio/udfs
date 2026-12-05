@@ -1,22 +1,39 @@
+def era5_files(month, bounds):
+    """One month of Fused's ERA5 daily data on Source Cooperative is split into one file per H3 res-1 cell
+    (about the size of a large country). This returns only the files that cover `bounds`."""
+    import h3
+    import shapely
+
+    w, s, e, n = bounds
+    cells = h3.geo_to_cells(shapely.box(w - 1, s - 1, e + 1, n + 1), 3)
+    folder = f"s3://us-west-2.opendata.source.coop/fused/era5-hex/era5_daily/month={month}"
+    return sorted({f"{folder}/{h3.cell_to_parent(c, 1)}.parquet" for c in cells})
+
+
 @fused.udf
 def udf(month='2024-05',
     bounds:fused.types.Bounds=[-125,32,-114,42]
 ):
-    path = f's3://fused-asset/data/era5/t2m_daily_mean_v4_1000/month={month}/0.parquet'
+    files = era5_files(month, bounds)
     
     common = fused.load("https://github.com/fusedio/udfs/tree/56ec615/public/common/")
     con = common.duckdb_connect() 
 
     query = f"""
+       WITH sampled AS MATERIALIZED (
+            SELECT hex, date, t2m_mean
+            FROM read_parquet({files})
+            WHERE (hex >> 24) & 63 = 0   -- keep 1 hex in 49 (the centre hex 7 of each hex 5): ERA5's 27km grid is much coarser than hex 7
+       )
        SELECT  
-            datestr as date,
-            round(avg(daily_mean) - 273.15, 2) as daily_avg_temp 
-        FROM read_parquet('{path}')
+            strftime(date, '%Y-%m-%d') as date,
+            round(avg(t2m_mean) - 273.15, 2) as daily_avg_temp 
+        FROM sampled
         WHERE 1=1
         AND h3_cell_to_lng(hex) between {bounds[0]} and {bounds[2]} 
         AND h3_cell_to_lat(hex) between {bounds[1]} and {bounds[3]} 
-        GROUP BY datestr
-        ORDER BY datestr
+        GROUP BY 1
+        ORDER BY 1
     """ 
 
     data = con.execute(query).df()

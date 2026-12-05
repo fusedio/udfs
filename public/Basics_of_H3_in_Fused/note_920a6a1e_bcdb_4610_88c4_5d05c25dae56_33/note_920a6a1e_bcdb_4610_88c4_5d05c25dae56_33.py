@@ -1,1 +1,1 @@
-This data is **stored as H3 res 15** across time. This UDF loads one month of daily temperatures, filters to the Continental US, and averages them into a **monthly mean** per hex.
+This data is **stored as H3 res 7** across time, one file per month and H3 res 1 cell. This UDF loads one month of daily temperatures from the files that cover the Continental US, keeps 1 hex in 49 (ERA5's 27km grid is much coarser than hex 7), and averages them into a **monthly mean** per hex.

@@ -13,13 +13,13 @@
           "parameters": {},
           "metadata": {
             "stickyNoteVersion": 3,
+            "nodeTemplateScaleFactor": 1,
             "nodeTemplateColor": "transparent",
+            "nodeTemplateGradient": true,
+            "nodeTemplateAlignment": "left",
             "fused:udfType": "auto",
             "nodeTemplateType": "textbox",
             "isNodeTemplate": true,
-            "nodeTemplateGradient": true,
-            "nodeTemplateScaleFactor": 1,
-            "nodeTemplateAlignment": "left",
             "fused:description": "Exported from Fused UDF Workbench",
             "fused:title": "note_41b97d7b_26fa_4d21_af6b_4f5d7be8e2ae"
           },
