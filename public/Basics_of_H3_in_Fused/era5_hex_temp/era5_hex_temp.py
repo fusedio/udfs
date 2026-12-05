@@ -7,7 +7,7 @@ def udf():
     hex_data = fused.load("era5_monthly_mean")
     data = hex_data()
 
-    # We can't visualize hex 15 hexagons, so turning to small points to visualise
+    # Hex 7 hexagons are too small to see at this zoom, so turning to small points to visualise
     gdf = data.copy()
     common = fused.load("https://github.com/fusedio/udfs/tree/9bad664/public/common/")
     con = common.duckdb_connect()
@@ -60,7 +60,7 @@ def udf():
                 "data": gdf,
                 "config": config_census,
                 "visible": True,
-                "name": "Hex 15 Temperature",
+                "name": "Hex 7 Temperature",
             }
         ],
         basemap="dark",

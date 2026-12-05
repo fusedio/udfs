@@ -12,14 +12,14 @@
           "entrypoint": "udf",
           "parameters": {},
           "metadata": {
-            "nodeTemplateScaleFactor": 3,
-            "nodeTemplateGradient": false,
             "stickyNoteVersion": 3,
+            "nodeTemplateScaleFactor": 3,
             "nodeTemplateColor": "transparent",
+            "nodeTemplateGradient": false,
+            "nodeTemplateAlignment": "left",
             "fused:udfType": "auto",
             "nodeTemplateType": "textbox",
             "isNodeTemplate": true,
-            "nodeTemplateAlignment": "left",
             "fused:description": "Exported from Fused UDF Workbench",
             "fused:title": "note_920a6a1e_bcdb_4610_88c4_5d05c25dae56_42"
           },

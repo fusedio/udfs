@@ -1,1 +1,1 @@
-Exaggerated visualisation of hex 15 hexagons
+Exaggerated visualisation of hex 7 hexagons
