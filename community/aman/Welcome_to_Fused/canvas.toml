@@ -1,0 +1,397 @@
+type = "canvas"
+version = 2
+
+[canvas]
+isPresentationMode = false
+comments = []
+edges = [["load_fields", "fields_chart"], ["load_fields", "filter_fields"], ["filter_fields", "field_explorer"], ["slow_compute_udf", "parallel_runner"], ["s3_controls", "save_to_s3"], ["save_to_s3", "read_from_s3"], ["load_fields", "save_to_s3"]]
+
+[[canvas.savedCanvasParams]]
+paramName = "min_acres"
+value = 20
+originUdfId = "1796967138335-886378097"
+originUdfName = "field_explorer"
+
+[[canvas.savedCanvasParams]]
+paramName = "year"
+value = "All"
+originUdfId = "1796967138335-886378097"
+originUdfName = "field_explorer"
+
+[[canvas.savedCanvasParams]]
+paramName = "save"
+value = "0"
+originUdfId = "1796967138336-815097295"
+originUdfName = "s3_controls"
+
+[[canvas.nodes]]
+udfName = "welcome_title"
+x = -678.5
+y = 285
+zIndex = 100
+width = 603.5
+height = 245
+title = "Welcome to Fused"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1.5
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "Start here · Fused Render"
+x = 0
+y = 335
+zIndex = 0
+width = 780
+height = 1158
+type = "udf-folder"
+title = "Start here · Fused Render"
+folderName = "Start here · Fused Render"
+folderColor = "#E8FF5926"
+childUdfOrder = ["fr_intro", "fr_canvases"]
+
+[[canvas.nodes]]
+udfName = "fr_intro"
+x = 40
+y = 75
+zIndex = 101
+width = 700
+height = 480
+title = "Fused Render"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 2
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "fr_canvases"
+x = 40
+y = 630
+zIndex = 102
+width = 700
+height = 440
+title = "Fused Render · Canvases"
+description = "Canvases page: yours, your team's and public canvases"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+widgetBackgroundColor = "#2e2e2e"
+
+[[canvas.nodes]]
+udfName = "A · Explore a dataset"
+x = 855
+y = 335
+zIndex = 0
+width = 780
+height = 1286
+type = "udf-folder"
+title = "A · Explore a dataset"
+folderName = "A · Explore a dataset"
+folderColor = "#2BA8C633"
+childUdfOrder = ["load_fields", "fields_chart"]
+
+[[canvas.nodes]]
+udfName = "load_fields"
+x = 40
+y = 75
+zIndex = 103
+width = 700
+height = 500
+title = "load_fields"
+description = "1 · Loads 200 Iowa fields from S3. Set limit=200, then Shift + Enter"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "fields_chart"
+x = 40
+y = 698
+zIndex = 104
+width = 700
+height = 500
+title = "Chart widget"
+description = "2 · Chart widget: a no-code node that plots the UDF's output with SQL"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+widgetBackgroundColor = "#2e2e2e"
+
+[[canvas.nodes]]
+udfName = "B · Widgets"
+x = 1710
+y = 335
+zIndex = 0
+width = 780
+height = 1921
+type = "udf-folder"
+title = "B · Widgets"
+folderName = "B · Widgets"
+folderColor = "#9370DB33"
+childUdfOrder = ["filter_fields", "field_explorer", "widgets_note"]
+
+[[canvas.nodes]]
+udfName = "filter_fields"
+x = 40
+y = 75
+zIndex = 105
+width = 700
+height = 500
+title = "filter_fields"
+description = "1 · A UDF with two parameters: min_acres and year"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "field_explorer"
+x = 40
+y = 698
+zIndex = 106
+width = 700
+height = 760
+title = "Field explorer (widgets)"
+description = "2 · Widgets are no-code UI nodes: drag the slider, pick a year"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+widgetBackgroundColor = "#2e2e2e"
+
+[[canvas.nodes]]
+udfName = "C · Share UDFs anywhere"
+x = 2565
+y = 335
+zIndex = 0
+width = 780
+height = 1501
+type = "udf-folder"
+title = "C · Share UDFs anywhere"
+folderName = "C · Share UDFs anywhere"
+folderColor = "#3CB37133"
+childUdfOrder = ["hello_world", "share_link_menu", "share_howto"]
+
+[[canvas.nodes]]
+udfName = "hello_world"
+x = 40
+y = 75
+zIndex = 107
+width = 700
+height = 340
+title = "hello_world"
+description = "1 · Every UDF is an API: change name and rerun"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "share_link_menu"
+x = 40
+y = 538
+zIndex = 108
+width = 700
+height = 340
+title = "Share link"
+description = "2 · ⋮ → Open in… → Share link"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+widgetBackgroundColor = "#2e2e2e"
+
+[[canvas.nodes]]
+udfName = "share_howto"
+x = 40
+y = 1001
+zIndex = 109
+width = 700
+height = 460
+title = "Call it from anywhere"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1.5
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "E · Run UDFs in parallel"
+x = 4275
+y = 335
+zIndex = 0
+width = 780
+height = 1286
+type = "udf-folder"
+title = "E · Run UDFs in parallel"
+folderName = "E · Run UDFs in parallel"
+folderColor = "#FF8C0033"
+childUdfOrder = ["slow_compute_udf", "parallel_runner"]
+
+[[canvas.nodes]]
+udfName = "slow_compute_udf"
+x = 40
+y = 75
+zIndex = 110
+width = 700
+height = 500
+title = "slow_compute_udf"
+description = "1 · Takes 5 s per run. What if you need 10 runs?"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "parallel_runner"
+x = 40
+y = 698
+zIndex = 111
+width = 700
+height = 500
+title = "parallel_runner"
+description = "2 · .map() runs 10 at once: ~5 s total, not 50 s"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "D · Store results in S3"
+x = 3420
+y = 335
+zIndex = 0
+width = 780
+height = 1749
+type = "udf-folder"
+title = "D · Store results in S3"
+folderName = "D · Store results in S3"
+folderColor = "#4682B433"
+childUdfOrder = ["s3_controls", "save_to_s3", "read_from_s3"]
+
+[[canvas.nodes]]
+udfName = "s3_controls"
+x = 40
+y = 75
+zIndex = 112
+width = 700
+height = 420
+title = "Save button"
+description = "1 · Button widget: each click sets the save parameter"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+widgetBackgroundColor = "#2e2e2e"
+
+[[canvas.nodes]]
+udfName = "save_to_s3"
+x = 40
+y = 618
+zIndex = 113
+width = 700
+height = 420
+title = "save_to_s3"
+description = "2 · Writes parquet with fused.api.upload, then lists the folder"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "read_from_s3"
+x = 40
+y = 1161
+zIndex = 114
+width = 700
+height = 500
+title = "read_from_s3"
+description = "3 · Reads the file back (Shift + Enter after saving)"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "widgets_note"
+x = 40
+y = 1581
+zIndex = 117
+width = 700
+height = 300
+title = "What are widgets?"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1.5
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "F · Cache results"
+x = 5130
+y = 335
+zIndex = 0
+width = 780
+height = 1481
+type = "udf-folder"
+title = "F · Cache results"
+folderName = "F · Cache results"
+folderColor = "#D9534F33"
+childUdfOrder = ["cached_udf", "cache_a_function", "caching_note"]
+
+[[canvas.nodes]]
+udfName = "cached_udf"
+x = 40
+y = 75
+zIndex = 118
+width = 700
+height = 400
+title = "cached_udf"
+description = "1 · 5 s the first time; rerun it: same computed_at, instant"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "cache_a_function"
+x = 40
+y = 598
+zIndex = 119
+width = 700
+height = 400
+title = "cache_a_function"
+description = "2 · @fused.cache keeps a slow read: change min_acres, load_seconds ~0"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "caching_note"
+x = 40
+y = 1121
+zIndex = 120
+width = 700
+height = 320
+title = "How caching works"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1.5
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "Dive deeper"
+x = 5985
+y = 335
+zIndex = 0
+width = 397
+height = 494
+type = "udf-folder"
+title = "Dive deeper"
+folderName = "Dive deeper"
+folderColor = "#FFFFFF1A"
+childUdfOrder = ["learn_more"]
+
+[[canvas.nodes]]
+udfName = "learn_more"
+x = 40
+y = 75
+zIndex = 116
+width = 317
+height = 379
+title = "Learn more"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1.5
+textBoxAlignment = "left"
+
+[canvas.viewport]
+x = 204.57210109049578
+y = 170.44523084902437
+zoom = 0.12348257140327346
+
+[canvas.viewportBounds]
+minX = -1656.6880553725875
+minY = -1380.3181202987644
+maxX = 9810.517266871477
+maxY = 4288.498070076126
