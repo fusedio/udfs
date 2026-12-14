@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "cached_udf",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 1.5,
+            "fused:description": "1 \u00b7 5 s the first time; rerun it: same computed_at, instant",
+            "fused:title": "cached_udf"
+          },
+          "headers": [],
+          "source": "cached_udf.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

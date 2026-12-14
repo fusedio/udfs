@@ -1,0 +1,32 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "widgets_note",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeTemplateType": "textbox",
+            "isNodeTemplate": true,
+            "nodeTemplateColor": "transparent",
+            "nodeTemplateGradient": false,
+            "nodeTemplateScaleFactor": 1.5,
+            "nodeTemplateAlignment": "left",
+            "fused:title": "What are widgets?",
+            "stickyNoteVersion": 4
+          },
+          "headers": [],
+          "source": "widgets_note.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

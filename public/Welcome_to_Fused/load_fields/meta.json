@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "load_fields",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 1.5,
+            "fused:description": "1 \u00b7 Loads 200 Iowa fields from S3. Set limit=200, then Shift + Enter",
+            "fused:title": "load_fields"
+          },
+          "headers": [],
+          "source": "load_fields.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "fr_intro",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeTemplateType": "textbox",
+            "isNodeTemplate": true,
+            "nodeTemplateColor": "transparent",
+            "nodeTemplateGradient": false,
+            "nodeTemplateScaleFactor": 2,
+            "nodeTemplateAlignment": "left",
+            "fused:title": "Fused Render",
+            "stickyNoteVersion": 4
+          },
+          "headers": [],
+          "source": "fr_intro.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

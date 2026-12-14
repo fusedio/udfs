@@ -1,0 +1,31 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "share_link_menu",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeTemplateType": "json_ui",
+            "isNodeTemplate": true,
+            "nodeTemplateColor": "#2e2e2e",
+            "nodeDescriptionScaleFactor": 1.5,
+            "fused:description": "2 \u00b7 \u22ee \u2192 Open in\u2026 \u2192 Share link",
+            "fused:title": "Share link",
+            "stickyNoteVersion": 4
+          },
+          "headers": [],
+          "source": "share_link_menu.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}
