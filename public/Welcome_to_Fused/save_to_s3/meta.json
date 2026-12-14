@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "save_to_s3",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 1.5,
+            "fused:description": "2 \u00b7 Writes parquet with fused.api.upload, then lists the folder",
+            "fused:title": "save_to_s3"
+          },
+          "headers": [],
+          "source": "save_to_s3.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

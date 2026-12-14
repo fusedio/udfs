@@ -12,50 +12,10 @@
           "entrypoint": "udf",
           "parameters": {},
           "metadata": {
-            "fused:name": "parallel_runner",
-            "fused:slug": "parallel_runner",
-            "fused:vizConfig": {
-              "tileLayer": {
-                "@@type": "TileLayer",
-                "minZoom": 0,
-                "maxZoom": 19,
-                "tileSize": 256
-              },
-              "rasterLayer": {
-                "@@type": "BitmapLayer",
-                "pickable": true
-              },
-              "vectorLayer": {
-                "@@type": "GeoJsonLayer",
-                "stroked": true,
-                "filled": false,
-                "pickable": true,
-                "lineWidthMinPixels": 1,
-                "pointRadiusMinPixels": 1,
-                "getLineColor": {
-                  "@@function": "colorContinuous",
-                  "attr": "value",
-                  "domain": [
-                    0,
-                    10
-                  ],
-                  "steps": 20,
-                  "colors": "TealGrn",
-                  "nullColor": [
-                    184,
-                    184,
-                    184
-                  ]
-                },
-                "getFillColor": [
-                  208,
-                  208,
-                  208,
-                  40
-                ]
-              }
-            },
-            "fused:udfType": "auto"
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 1.5,
+            "fused:description": "2 \u00b7 .map() runs 10 at once: ~5 s total, not 50 s",
+            "fused:title": "parallel_runner"
           },
           "headers": [],
           "source": "parallel_runner.py"

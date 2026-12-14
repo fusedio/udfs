@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "read_from_s3",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 1.5,
+            "fused:description": "3 \u00b7 Reads the file back (Shift + Enter after saving)",
+            "fused:title": "read_from_s3"
+          },
+          "headers": [],
+          "source": "read_from_s3.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

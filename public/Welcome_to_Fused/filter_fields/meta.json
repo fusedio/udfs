@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "filter_fields",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 1.5,
+            "fused:description": "1 \u00b7 A UDF with two parameters: min_acres and year",
+            "fused:title": "filter_fields"
+          },
+          "headers": [],
+          "source": "filter_fields.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

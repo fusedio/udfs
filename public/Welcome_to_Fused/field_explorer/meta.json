@@ -1,0 +1,31 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "field_explorer",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeTemplateType": "json_ui",
+            "isNodeTemplate": true,
+            "nodeTemplateColor": "#2e2e2e",
+            "nodeDescriptionScaleFactor": 1.5,
+            "fused:description": "2 \u00b7 Widgets are no-code UI nodes: drag the slider, pick a year",
+            "fused:title": "Field explorer (widgets)",
+            "stickyNoteVersion": 4
+          },
+          "headers": [],
+          "source": "field_explorer.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}
