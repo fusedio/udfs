@@ -1,0 +1,218 @@
+type = "canvas"
+version = 2
+
+[canvas]
+isPresentationMode = false
+comments = []
+edges = [["counties", "counties_map_html"], ["counties", "ndvi_county_month"], ["ndvi_composite", "ndvi_composite_map_html"], ["ndvi_composite", "ndvi_county_month"], ["ndvi_county_month", "ndvi_timeseries"], ["ndvi_county_month", "ndvi_timeseries_aois"], ["ndvi_timeseries", "ndvi_timeseries_html"], ["ndvi_timeseries_aois", "ndvi_coverage_html"], ["ndvi_timeseries_aois", "ndvi_timeseries_aois_html"]]
+
+[[canvas.nodes]]
+udfName = "README"
+x = 0
+y = 0
+zIndex = 1
+width = 1500
+height = 260
+title = "README"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1.5
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "Step 1 - Counties (Census 2010)"
+x = 0
+y = 480
+zIndex = 0
+width = 1253
+height = 1307
+type = "udf-folder"
+title = "Step 1 - Counties (Census 2010)"
+folderName = "Step 1 - Counties (Census 2010)"
+folderColor = "#A8D5F740"
+childUdfOrder = ["counties", "counties_map_html"]
+
+[[canvas.nodes]]
+udfName = "counties"
+x = 40
+y = 75
+zIndex = 4
+width = 1173
+height = 516
+title = "counties"
+description = "Lookup: boundaries of the 5 study counties, or one by FIPS."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "counties_map_html"
+x = 40
+y = 751
+zIndex = 5
+width = 1173
+height = 516
+title = "counties_map_html"
+description = "Map of the 5 study counties."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "Step 2 - NDVI composite (Sentinel-2)"
+x = 1453
+y = 480
+zIndex = 0
+width = 1253
+height = 1307
+type = "udf-folder"
+title = "Step 2 - NDVI composite (Sentinel-2)"
+folderName = "Step 2 - NDVI composite (Sentinel-2)"
+folderColor = "#A5DD6B40"
+childUdfOrder = ["ndvi_composite", "ndvi_composite_map_html"]
+
+[[canvas.nodes]]
+udfName = "ndvi_composite"
+x = 40
+y = 75
+zIndex = 6
+width = 1173
+height = 516
+title = "ndvi_composite"
+description = "Cached monthly Sentinel-2 median NDVI array for a bounding box."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "ndvi_composite_map_html"
+x = 40
+y = 751
+zIndex = 7
+width = 1173
+height = 516
+title = "ndvi_composite_map_html"
+description = "Map of the monthly NDVI composite (King County default)."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "Step 3 - One county timeseries"
+x = 2906
+y = 480
+zIndex = 0
+width = 1253
+height = 1983
+type = "udf-folder"
+title = "Step 3 - One county timeseries"
+folderName = "Step 3 - One county timeseries"
+folderColor = "#FFD96640"
+childUdfOrder = ["ndvi_county_month", "ndvi_timeseries", "ndvi_timeseries_html"]
+
+[[canvas.nodes]]
+udfName = "ndvi_county_month"
+x = 40
+y = 75
+zIndex = 8
+width = 1173
+height = 516
+title = "ndvi_county_month"
+description = "Worker: mean NDVI inside one county for one month."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "ndvi_timeseries"
+x = 40
+y = 751
+zIndex = 9
+width = 1173
+height = 516
+title = "ndvi_timeseries"
+description = "Fans out 12 months of NDVI for San Juan County, WA."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "ndvi_timeseries_html"
+x = 40
+y = 1427
+zIndex = 10
+width = 1173
+height = 516
+title = "ndvi_timeseries_html"
+description = "Line chart of San Juan County monthly NDVI."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "Step 4 - Compare 5 counties"
+x = 4359
+y = 480
+zIndex = 0
+width = 1253
+height = 1307
+type = "udf-folder"
+title = "Step 4 - Compare 5 counties"
+folderName = "Step 4 - Compare 5 counties"
+folderColor = "#F4B6C240"
+childUdfOrder = ["ndvi_timeseries_aois", "ndvi_coverage_html"]
+
+[[canvas.nodes]]
+udfName = "ndvi_timeseries_aois"
+x = 40
+y = 75
+zIndex = 11
+width = 1173
+height = 516
+title = "ndvi_timeseries_aois"
+description = "Fans out 60 jobs: 5 counties x 12 months of NDVI."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "ndvi_coverage_html"
+x = 40
+y = 751
+zIndex = 12
+width = 1173
+height = 516
+title = "ndvi_coverage_html"
+description = "QA chart: valid-pixel coverage per county per month."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "ndvi_timeseries_aois_html"
+x = 5812
+y = 480
+zIndex = 13
+width = 1564
+height = 688
+title = "ndvi_timeseries_aois_html"
+description = "Final chart: monthly NDVI for all 5 counties."
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "result_notes"
+x = 5812
+y = 330
+zIndex = 2
+width = 1564
+height = 110
+title = "result_notes"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1.5
+textBoxAlignment = "left"
+
+[canvas.viewport]
+x = 83
+y = 115.51179501084601
+zoom = 0.22532537960954446
+
+[canvas.viewportBounds]
+minX = -368.35619735258723
+minY = -512.6444043321301
+maxX = 7744.3561973525875
+maxY = 2975.64440433213
