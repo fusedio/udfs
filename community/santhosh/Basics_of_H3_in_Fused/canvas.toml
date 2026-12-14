@@ -1,0 +1,411 @@
+type = "canvas"
+version = 2
+
+[canvas]
+comments = []
+edges = [["nyc_noise_points", "nyc_noise_points_html"], ["nyc_noise_points", "nyc_noise_hex"], ["nyc_noise_hex", "nyc_noise_hex_html"], ["era5_temp_hex7", "era5_temp_hex7_html"], ["era5_temp_rollup", "era5_temp_rollup_res4_html"], ["era5_temp_rollup", "era5_temp_rollup_res2_html"], ["era5_temp_res4", "era5_temp_res4_html"], ["copdem_elevation", "copdem_elevation_html"], ["copdem_elevation", "temp_elevation_join"], ["era5_temp_hex7", "temp_elevation_join"], ["temp_elevation_join", "temp_elevation_join_html"], ["temp_elevation_join", "temp_elevation_corr_html"], ["era5_daily_temp_month", "era5_daily_temp_month_html"], ["era5_daily_temp_month", "era5_daily_temp_multiyear"], ["era5_daily_temp_multiyear", "era5_daily_temp_multiyear_html"]]
+
+[[canvas.nodes]]
+udfName = "README"
+x = 0
+y = 0
+zIndex = 1
+width = 1500
+height = 260
+title = "README"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "points_notes"
+x = 0
+y = 360
+zIndex = 2
+width = 1193
+height = 110
+title = "points_notes"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "rollup_notes"
+x = 1393
+y = 360
+zIndex = 3
+width = 1193
+height = 110
+title = "rollup_notes"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "join_notes"
+x = 2786
+y = 360
+zIndex = 4
+width = 1193
+height = 110
+title = "join_notes"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "timeseries_notes"
+x = 4179
+y = 360
+zIndex = 5
+width = 1193
+height = 110
+title = "timeseries_notes"
+visible = true
+textBoxColor = "transparent"
+textBoxGradient = false
+textBoxScaleFactor = 1
+textBoxAlignment = "left"
+
+[[canvas.nodes]]
+udfName = "H3_aggregation_methods"
+x = 1575
+y = 0
+zIndex = 6
+width = 274
+height = 260
+title = "H3_aggregation_methods"
+visible = true
+
+[[canvas.nodes]]
+udfName = "pasted_image_16"
+x = 1924
+y = 0
+zIndex = 7
+width = 251
+height = 260
+title = "pasted_image_16"
+visible = true
+
+[[canvas.nodes]]
+udfName = "Step 1 - Points to H3 (NYC 311 noise)"
+x = 0
+y = 510
+zIndex = 0
+width = 1193
+height = 1286
+type = "udf-folder"
+title = "Step 1 - Points to H3 (NYC 311 noise)"
+folderName = "Step 1 - Points to H3 (NYC 311 noise)"
+folderColor = "#7FB8F040"
+childUdfOrder = ["nyc_noise_points", "nyc_noise_points_html", "nyc_noise_hex", "nyc_noise_hex_html"]
+
+[[canvas.nodes]]
+udfName = "nyc_noise_points"
+x = 40
+y = 75
+zIndex = 8
+width = 519
+height = 500
+title = "nyc_noise_points"
+description = "Loads 100k NYC 311 noise complaints as points"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "nyc_noise_points_html"
+x = 634
+y = 75
+zIndex = 9
+width = 519
+height = 500
+title = "nyc_noise_points_html"
+description = "Map of a 5k-point sample of the complaints"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "nyc_noise_hex"
+x = 40
+y = 698
+zIndex = 10
+width = 519
+height = 500
+title = "nyc_noise_hex"
+description = "Counts complaints per H3 res 9 cell with DuckDB"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "nyc_noise_hex_html"
+x = 634
+y = 698
+zIndex = 11
+width = 519
+height = 500
+title = "nyc_noise_hex_html"
+description = "Hex map of complaint counts per cell"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "Step 2 - Resolution rollup (ERA5)"
+x = 1393
+y = 510
+zIndex = 0
+width = 1193
+height = 1909
+type = "udf-folder"
+title = "Step 2 - Resolution rollup (ERA5)"
+folderName = "Step 2 - Resolution rollup (ERA5)"
+folderColor = "#8FD9A040"
+childUdfOrder = ["era5_temp_hex7", "era5_temp_hex7_html", "era5_temp_rollup", "era5_temp_rollup_res4_html", "era5_temp_rollup_res2_html", "era5_temp_wasm_html"]
+
+[[canvas.nodes]]
+udfName = "era5_temp_hex7"
+x = 40
+y = 75
+zIndex = 12
+width = 519
+height = 500
+title = "era5_temp_hex7"
+description = "ERA5 May 2024 monthly mean temperature per hex 7"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "era5_temp_hex7_html"
+x = 634
+y = 75
+zIndex = 13
+width = 519
+height = 500
+title = "era5_temp_hex7_html"
+description = "Hex 7 temperature drawn as points"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "era5_temp_rollup"
+x = 40
+y = 698
+zIndex = 14
+width = 519
+height = 500
+title = "era5_temp_rollup"
+description = "Rolls hex 7 temperature up to a coarser resolution"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "era5_temp_rollup_res4_html"
+x = 634
+y = 698
+zIndex = 15
+width = 519
+height = 500
+title = "era5_temp_rollup_res4_html"
+description = "Map of temperature rolled up to res 4"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "era5_temp_rollup_res2_html"
+x = 40
+y = 1321
+zIndex = 16
+width = 519
+height = 500
+title = "era5_temp_rollup_res2_html"
+description = "Map of temperature rolled up to res 2"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "era5_temp_wasm_html"
+x = 634
+y = 1321
+zIndex = 17
+width = 519
+height = 500
+title = "era5_temp_wasm_html"
+description = "Browser-side DuckDB WASM filter of a shared parquet"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "Step 3 - Join on hex (ERA5 + DEM)"
+x = 2786
+y = 510
+zIndex = 0
+width = 1193
+height = 2532
+type = "udf-folder"
+title = "Step 3 - Join on hex (ERA5 + DEM)"
+folderName = "Step 3 - Join on hex (ERA5 + DEM)"
+folderColor = "#F2CF6A40"
+childUdfOrder = ["era5_temp_res4", "era5_temp_res4_html", "copdem_elevation", "copdem_elevation_html", "temp_elevation_join", "temp_elevation_join_html", "temp_elevation_corr_html"]
+
+[[canvas.nodes]]
+udfName = "era5_temp_res4"
+x = 40
+y = 75
+zIndex = 18
+width = 519
+height = 500
+title = "era5_temp_res4"
+description = "ERA5 May 2024 temperature at res 4, California"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "era5_temp_res4_html"
+x = 634
+y = 75
+zIndex = 19
+width = 519
+height = 500
+title = "era5_temp_res4_html"
+description = "Map of res 4 temperature"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "copdem_elevation"
+x = 40
+y = 698
+zIndex = 20
+width = 519
+height = 500
+title = "copdem_elevation"
+description = "Copernicus DEM elevation at a chosen H3 res"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "copdem_elevation_html"
+x = 634
+y = 698
+zIndex = 21
+width = 519
+height = 500
+title = "copdem_elevation_html"
+description = "Map of elevation per hex"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "temp_elevation_join"
+x = 40
+y = 1321
+zIndex = 22
+width = 519
+height = 500
+title = "temp_elevation_join"
+description = "Joins temperature and elevation on hex at res 4"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "temp_elevation_join_html"
+x = 634
+y = 1321
+zIndex = 23
+width = 519
+height = 500
+title = "temp_elevation_join_html"
+description = "Map of the joined hexes"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "temp_elevation_corr_html"
+x = 40
+y = 1944
+zIndex = 24
+width = 519
+height = 500
+title = "temp_elevation_corr_html"
+description = "Scatter of temperature vs elevation with Pearson r"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "Step 4 - Timeseries at scale (ERA5)"
+x = 4179
+y = 510
+zIndex = 0
+width = 1193
+height = 1286
+type = "udf-folder"
+title = "Step 4 - Timeseries at scale (ERA5)"
+folderName = "Step 4 - Timeseries at scale (ERA5)"
+folderColor = "#E9A3C940"
+childUdfOrder = ["era5_daily_temp_month", "era5_daily_temp_month_html", "era5_daily_temp_multiyear", "era5_daily_temp_multiyear_html"]
+
+[[canvas.nodes]]
+udfName = "era5_daily_temp_month"
+x = 40
+y = 75
+zIndex = 25
+width = 519
+height = 500
+title = "era5_daily_temp_month"
+description = "Worker: daily mean US temperature for one month"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "era5_daily_temp_month_html"
+x = 634
+y = 75
+zIndex = 26
+width = 519
+height = 500
+title = "era5_daily_temp_month_html"
+description = "Line chart of one month of daily temperature"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "era5_daily_temp_multiyear"
+x = 40
+y = 698
+zIndex = 27
+width = 519
+height = 500
+title = "era5_daily_temp_multiyear"
+description = "Runs 72 months (2019-2024) in parallel with .map"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[[canvas.nodes]]
+udfName = "era5_daily_temp_multiyear_html"
+x = 634
+y = 698
+zIndex = 28
+width = 519
+height = 500
+title = "era5_daily_temp_multiyear_html"
+description = "Line chart of daily temperature, 2019-2024"
+visible = true
+nodeDescriptionScaleFactor = 1.5
+
+[canvas.viewport]
+x = 295.91978961209725
+y = 51
+zoom = 0.23011176857330704
+
+[canvas.viewportBounds]
+minX = -1285.9828571428568
+minY = -221.63142857142856
+maxX = 6657.982857142857
+maxY = 3194.1
