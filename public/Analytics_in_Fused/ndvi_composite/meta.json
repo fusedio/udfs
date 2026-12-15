@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "ndvi_composite",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 2.5,
+            "fused:description": "Searches Sentinel-2 L2A images (under 20% cloud) on Planetary Computer for one month and a bounding box, and returns the median NDVI (0 to 1) as a raster. Cached.",
+            "fused:title": "ndvi_composite"
+          },
+          "headers": [],
+          "source": "ndvi_composite.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

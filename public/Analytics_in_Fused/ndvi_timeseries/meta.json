@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "ndvi_timeseries",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 2.5,
+            "fused:description": "Runs `ndvi_county_month` for all 12 months of 2024 in parallel with `.map()` for San Juan County (WA). Returns one row per month.",
+            "fused:title": "ndvi_timeseries"
+          },
+          "headers": [],
+          "source": "ndvi_timeseries.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

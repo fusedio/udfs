@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "ndvi_timeseries_html",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 2.5,
+            "fused:description": "Line chart of San Juan County's mean NDVI for each month of 2024. Months with no usable images are left out.",
+            "fused:title": "ndvi_timeseries_html"
+          },
+          "headers": [],
+          "source": "ndvi_timeseries_html.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

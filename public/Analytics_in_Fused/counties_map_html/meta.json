@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "counties_map_html",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 2.5,
+            "fused:description": "Draws the 5 study counties on a map: San Juan (WA), Santa Cruz (AZ), Decatur (IA), Macon (AL) and Knox (ME).",
+            "fused:title": "counties_map_html"
+          },
+          "headers": [],
+          "source": "counties_map_html.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

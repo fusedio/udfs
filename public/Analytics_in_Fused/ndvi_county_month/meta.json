@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "ndvi_county_month",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 2.5,
+            "fused:description": "Worker: clips the NDVI composite to one county for one month and returns its mean, min and max NDVI plus pixel counts. Steps 3 and 4 call it many times in parallel.",
+            "fused:title": "ndvi_county_month"
+          },
+          "headers": [],
+          "source": "ndvi_county_month.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}
