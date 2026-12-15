@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "counties",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 2.5,
+            "fused:description": "Loads the boundaries of the 5 study counties from a Census 2010 GeoJSON. Pass a state and county FIPS code to get just one county. Cached, so it only downloads once.",
+            "fused:title": "counties"
+          },
+          "headers": [],
+          "source": "counties.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "ndvi_coverage_html",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 2.5,
+            "fused:description": "Quality check: per county and month, the share of pixels with valid NDVI inside the county, out of all pixels in its bounding box. Low coverage means a less reliable NDVI.",
+            "fused:title": "ndvi_coverage_html"
+          },
+          "headers": [],
+          "source": "ndvi_coverage_html.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}

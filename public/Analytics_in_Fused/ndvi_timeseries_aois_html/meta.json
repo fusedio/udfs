@@ -1,0 +1,27 @@
+{
+  "version": "0.0.3",
+  "job_config": {
+    "version": "0.0.3",
+    "name": null,
+    "steps": [
+      {
+        "type": "udf",
+        "udf": {
+          "type": "geopandas_v2",
+          "name": "ndvi_timeseries_aois_html",
+          "entrypoint": "udf",
+          "parameters": {},
+          "metadata": {
+            "fused:udfType": "auto",
+            "nodeDescriptionScaleFactor": 2.5,
+            "fused:description": "Final result: monthly NDVI for all 5 counties on one chart, to compare their growing seasons. Check any dip against the coverage chart.",
+            "fused:title": "ndvi_timeseries_aois_html"
+          },
+          "headers": [],
+          "source": "ndvi_timeseries_aois_html.py"
+        }
+      }
+    ],
+    "metadata": null
+  }
+}
