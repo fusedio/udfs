@@ -88,4 +88,3 @@ Connector:
     - GEE
     - Rasterio
     - GeoPandas
-    - Ibis

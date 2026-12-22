@@ -61,17 +61,6 @@ These are some of our most loved UDFs created by the community:
 <td> Fabion Kauker </td>
 
   </tr>
-      <tr>
-    <td>4</td>
-    <td><a href="https://github.com/fusedio/udfs/tree/contribute-md/community/samlalwani/Ibis_H3_Example">Ibis H3 Example</a></td>
-    <td><ul>
-          <li>This UDF shows how to open NYC yellow taxi trip dataset using Ibis with a DuckDB backend and aggregate the pickups using H3-DuckDB extension.</li>
-        </ul>
-    </td>
-    <td> h3, duck-db, ibis </td>
-    <td> Isaac Brodsky </td>
-
-  </tr>
 
 </table>
 
