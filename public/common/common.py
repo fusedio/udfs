@@ -3905,16 +3905,17 @@ def add_utm_area(gdf, utm_col='utm_epsg', utm_area_col='utm_area_sqm'):
     # Step 1: Compute UTM zones
     gdf[utm_col] = gdf.geometry.apply(get_utm_epsg)
 
-    # Step 2: Compute areas in batches while preserving order
-    areas_dict = {}
+    # Step 2: Compute areas in batches, keyed by row position since index labels may repeat
+    areas = [None] * len(gdf)
 
-    for utm_zone, group in gdf.groupby(utm_col, group_keys=False):
+    for utm_zone, group in gdf.reset_index(drop=True).groupby(utm_col, group_keys=False):
         utm_crs = f"EPSG:{utm_zone}"
         reprojected = group.to_crs(utm_crs)  # Reproject all geometries in batch
-        areas_dict.update(dict(zip(group.index, reprojected.area)))  # Store areas by index
+        for position, area in zip(group.index, reprojected.area):
+            areas[position] = area
 
     # Step 3: Assign areas back to original gdf order
-    gdf[utm_area_col] = gdf.index.map(areas_dict)
+    gdf[utm_area_col] = areas
     return gdf
 
 async def fetch_async(
